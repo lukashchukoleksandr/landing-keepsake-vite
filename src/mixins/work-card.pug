@@ -1,0 +1,8 @@
+mixin work-card(work)
+  article.work-card(data-category=work.category, tabindex='0')
+    +picture(work.image, work.alt, 800, 632)
+    .work-card__overlay
+      span.work-card__plus(aria-hidden='true') +
+      h3.work-card__title= work.title
+      span.work-card__line
+      p.work-card__category= work.category

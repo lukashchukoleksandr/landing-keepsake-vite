@@ -1,0 +1,5 @@
+mixin btn(label, href, variant = 'primary')
+  a.btn(class=`btn--${variant}`, href=href)&attributes(attributes)
+    span.btn__text= label
+    if block
+      block

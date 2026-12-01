@@ -1,0 +1,52 @@
+@use '../abstracts' as *;
+
+.hero {
+  margin-top: 70px;
+  padding: 70px 0;
+  background: var(--color-bg-light);
+
+  &__inner {
+    text-align: center;
+  }
+
+  &__title {
+    max-width: 700px;
+    margin: 0 auto 18px;
+    font: 300 rem(26) / 1.25 $font-heading;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-text-dark);
+  }
+
+  &__intro {
+    max-width: 620px;
+    margin: 0 auto 28px;
+  }
+
+  &__actions {
+    display: grid;
+    gap: 10px;
+  }
+
+  @include mq(md) {
+    margin-top: 76px;
+    padding: 85px 0;
+
+    &__title {
+      font-size: rem(32);
+    }
+
+    &__actions {
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  @include mq(lg) {
+    padding: 105px 0;
+
+    &__title {
+      font-size: rem(40);
+    }
+  }
+}

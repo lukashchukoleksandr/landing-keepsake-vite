@@ -1,0 +1,165 @@
+@use '../abstracts' as *;
+
+.portfolio {
+  &__radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__chips {
+    display: flex;
+    gap: 8px;
+    margin: 0 calc(var(--gutter) * -1) 20px;
+    padding: 0 var(--gutter) 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  &__chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  &__chip {
+    flex: 0 0 auto;
+    padding: 7px 12px;
+    border: 1px solid var(--color-border);
+    font: 400 rem(12) $font-heading;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  &__chip:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  &__more {
+    display: flex;
+    width: 100%;
+    margin: 24px auto 0;
+  }
+
+  @each $cat in (all, branding, identity, print, web, motion) {
+    &__radio[value='#{$cat}']:checked ~ .portfolio__chips .portfolio__chip[for='filter-#{$cat}'] {
+      color: #fff;
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+  }
+
+  @each $cat in (branding, identity, print, web, motion) {
+    &__radio[value='#{$cat}']:checked ~ .portfolio__grid .work-card:not([data-category='#{$cat}']) {
+      display: none;
+    }
+  }
+
+  @include mq(md) {
+    &__chips {
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+
+    &__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &__more {
+      width: auto;
+    }
+  }
+
+  @include mq(lg) {
+    &__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+  }
+}
+
+.work-card {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 1 / 0.72;
+  overflow: hidden;
+  background: var(--color-bg-light);
+
+  @include focus-ring;
+
+  &:nth-child(n + 6) {
+    display: none;
+  }
+
+  picture,
+  img {
+    width: 100%;
+    height: 100%;
+  }
+
+  img {
+    object-fit: cover;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background: rgb(30 32 36 / 84%);
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  &:hover &__overlay,
+  &:focus-visible &__overlay {
+    opacity: 1;
+  }
+
+  &__plus {
+    font: 300 rem(40) $font-heading;
+  }
+
+  &__title {
+    font: 400 rem(21) $font-heading;
+  }
+
+  &__line {
+    height: 2px;
+    width: 20px;
+    margin: 13px auto;
+    background: var(--color-accent);
+  }
+
+  &__category {
+    text-transform: uppercase;
+  }
+
+  @include mq(md) {
+    aspect-ratio: 1 / 0.79;
+
+    &:nth-child(n) {
+      display: block;
+    }
+
+    &:nth-child(9) {
+      display: none;
+    }
+  }
+
+  @include mq(lg) {
+    &:nth-child(9) {
+      display: block;
+    }
+  }
+}

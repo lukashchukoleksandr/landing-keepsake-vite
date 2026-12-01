@@ -1,0 +1,30 @@
+@use '../abstracts' as *;
+
+.cta {
+  padding: 38px 0;
+  background: var(--color-bg-light);
+
+  &__inner {
+    @include flex-center(column);
+
+    gap: 20px;
+    text-align: center;
+  }
+
+  &__title {
+    font: 400 rem(21) $font-heading;
+    color: var(--color-text-dark);
+  }
+
+  @include mq(md) {
+    &__title {
+      font-size: rem(24);
+    }
+  }
+
+  @include mq(lg) {
+    &__title {
+      font-size: rem(28);
+    }
+  }
+}

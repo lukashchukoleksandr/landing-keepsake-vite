@@ -1,0 +1,6 @@
+section.section.stats(aria-label='Keepsake in numbers')
+  .container.stats__grid
+    each item in stats
+      .stats__item
+        strong.stats__number= item.number
+        span.stats__label= item.label

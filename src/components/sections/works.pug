@@ -1,0 +1,19 @@
+section#works.section.portfolio(aria-labelledby='works-heading')
+  .container
+    h2#works-heading.section-title Our awesome works
+    .portfolio__filter
+      each category, i in categories
+        input.portfolio__radio(
+          type='radio',
+          name='filter',
+          id=`filter-${category.id}`,
+          value=category.id,
+          checked=i === 0
+        )
+      .portfolio__chips(aria-label='Portfolio filters')
+        each category in categories
+          label.portfolio__chip(for=`filter-${category.id}`)= category.label
+      .portfolio__grid
+        each work, i in works
+          +work-card(work)
+    +btn('Load more works', '#works', 'secondary').portfolio__more

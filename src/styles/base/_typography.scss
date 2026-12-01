@@ -1,16 +1,42 @@
-*, html, body {
-  font-family: "Montserrat", sans-serif;
+@use '../abstracts' as *;
+
+:root {
+  @each $key, $value in $colors {
+    --color-#{$key}: #{$value};
+  }
+
+  --space-section: 56px;
+  --gutter: 20px;
+  --container: 1100px;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-a {
-  cursor: pointer;
-  text-decoration: none;
+body {
+  font-family: $font-body;
+  font-size: rem(14);
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: #fff;
+  overflow-x: hidden;
 }
 
-a:hover {
-  text-decoration: underline;
+a {
+  color: inherit;
+}
+
+@include mq(md) {
+  :root {
+    --space-section: 72px;
+    --gutter: 40px;
+  }
+}
+
+@include mq(lg) {
+  :root {
+    --space-section: 90px;
+    --gutter: 90px;
+  }
 }

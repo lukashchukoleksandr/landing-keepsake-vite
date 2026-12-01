@@ -1,0 +1,10 @@
+section#services.section.services(aria-labelledby='services-heading')
+  .container
+    h2#services-heading.section-title What do we do
+    .services__grid
+      each service, i in services
+        article.service
+          span.service__icon
+            +icon(service.icon)
+          h3.service__title= service.title
+          p.service__description= service.description

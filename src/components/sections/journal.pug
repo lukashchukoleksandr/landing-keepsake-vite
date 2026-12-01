@@ -1,0 +1,13 @@
+section#journal.section.journal(aria-labelledby='journal-heading')
+  .container
+    h2#journal-heading.section-title From the journal
+    .journal__grid
+      each post, i in posts
+        article.journal-card
+          .journal-card__media
+            +picture(post.image, post.title, 800, 632)
+          .journal-card__content
+            small.journal-card__meta #{ post.date } / #{ post.category }
+            h3.journal-card__title= post.title
+            p.journal-card__description= post.description
+            a.journal-card__link(href='#journal') Read more →

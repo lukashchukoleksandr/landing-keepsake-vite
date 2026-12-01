@@ -1,4 +1,42 @@
-header.header
-    .header-inner
-        include logo
-        include navigation
+header.site-header
+  .container.site-header__inner
+    a.brand(href='#top', aria-label='Keepsake home')
+      svg.brand__mark(viewBox='0 0 40 40', role='img', aria-label='Keepsake logo')
+        circle(cx='20', cy='20', r='20', fill='currentColor')
+        text(
+          x='20',
+          y='28',
+          text-anchor='middle',
+          fill='white',
+          font-size='24',
+          font-family='Georgia, serif'
+        ) K
+      | eepsake
+    nav.site-nav(aria-label='Primary')
+      each item, i in navItems
+        a.site-nav__link(href=item.href, class={ 'is-active': item.active })= item.label
+      a.site-nav__favourite(href='#works', aria-label='Favourites')
+        +icon('heart')
+    button.menu-toggle(type='button', popovertarget='mobile-menu', aria-label='Open menu')
+      span.menu-toggle__bar
+      span.menu-toggle__bar
+      span.menu-toggle__bar
+nav#mobile-menu.mobile-menu(popover, aria-label='Mobile menu')
+  button.mobile-menu__close(
+    type='button',
+    popovertarget='mobile-menu',
+    popovertargetaction='hide',
+    aria-label='Close menu'
+  ) ×
+  each item in navItems
+    a.mobile-menu__link(href=item.href)= item.label
+  .mobile-menu__actions
+    +btn('Contact us', '#footer')
+    +btn('Favourites', '#works', 'secondary')
+  p.mobile-menu__contact
+    | hello@keepsake.studio
+    br
+    | +1 212 555 0144
+  .mobile-menu__socials
+    each social in socials
+      a(href=social.href, target='_blank', rel='noopener noreferrer')= social.label

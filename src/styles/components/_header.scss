@@ -1,15 +1,171 @@
-@use '../utils/mixins' as *;
+@use '../abstracts' as *;
 
-.header {
-  // declare mixins before styles
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  background: rgb(255 255 255 / 96%);
+  border-bottom: 1px solid var(--color-border);
 
-  @include flex-center;
-  background: var(--color-primary);
-  color: white;
-  padding: 1rem;
-  text-align: center;
+  &__inner {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
 
-  h1 {
-    font-size: 2rem;
+  @include mq(md) {
+    &__inner {
+      height: 76px;
+    }
+  }
+}
+
+.brand {
+  font-family: $font-brand;
+  font-size: rem(22);
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-text-dark);
+
+  @include focus-ring;
+
+  &__mark {
+    width: 34px;
+    height: 34px;
+    margin-right: 7px;
+    vertical-align: middle;
+  }
+
+  @include mq(md) {
+    font-size: rem(26);
+
+    &__mark {
+      width: 40px;
+      height: 40px;
+    }
+  }
+}
+
+.site-nav {
+  display: none;
+
+  @include mq(md) {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  @include mq(lg) {
+    gap: 32px;
+  }
+
+  &__link {
+    font: 400 rem(13) $font-heading;
+    color: var(--color-text-dark);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  &__link:hover,
+  &__link.is-active {
+    color: var(--color-accent);
+  }
+
+  &__favourite {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  &__favourite .icon {
+    width: 17px;
+    fill: currentcolor;
+  }
+}
+
+.menu-toggle {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  @include flex-center(column);
+
+  gap: 5px;
+
+  @include focus-ring;
+
+  &__bar {
+    width: 22px;
+    height: 2px;
+    background: var(--color-text-dark);
+  }
+
+  @include mq(md) {
+    display: none;
+  }
+}
+
+.mobile-menu {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 90px 24px 28px;
+  border: 0;
+  background: #fff;
+
+  &::backdrop {
+    background: rgb(0 0 0 / 35%);
+  }
+
+  &__close {
+    position: absolute;
+    right: 20px;
+    top: 16px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-size: 36px;
+  }
+
+  &__link {
+    display: block;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--color-border);
+    font: 400 rem(18) $font-heading;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  &__actions {
+    display: grid;
+    gap: 10px;
+    margin: 25px 0;
+  }
+
+  &__contact {
+    margin: 30px 0;
+    color: var(--color-muted);
+  }
+
+  &__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  &__socials a {
+    text-decoration: none;
   }
 }

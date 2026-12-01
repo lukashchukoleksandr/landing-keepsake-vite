@@ -1,0 +1,19 @@
+mixin icon(name)
+  svg.icon(viewBox='0 0 24 24', aria-hidden='true', focusable='false')
+    case name
+      when 'heart'
+        path(
+          d='M12 21s-7-4.6-9.5-8.2C.5 9.9 1.7 5.5 5.7 4.6 8 4 10 5.2 12 7.2 14 5.2 16 4 18.3 4.6c4 .9 5.2 5.3 3.2 8.2C19 16.4 12 21 12 21z'
+        )
+      when 'mail'
+        path(d='M2 5h20v14H2zM3 6l9 7 9-7', fill='none', stroke='currentColor', stroke-width='2')
+      when 'sparkle'
+        path(d='M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z')
+      when 'diamond'
+        path(d='M12 2L22 12 12 22 2 12z')
+      when 'type'
+        path(d='M3 6h18v3H3zM11 6h2v14h-2z')
+      when 'play'
+        path(d='M6 3l15 9-15 9z')
+      default
+        circle(cx='12', cy='12', r='4')

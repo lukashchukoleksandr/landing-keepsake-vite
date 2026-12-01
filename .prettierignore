@@ -1,0 +1,5 @@
+node_modules/
+dist/
+public/assets/
+src/assets/images/source/
+package-lock.json

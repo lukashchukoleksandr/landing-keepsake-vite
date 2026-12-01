@@ -1,0 +1,30 @@
+mixin picture(image, alt, width = 800, height = 632, eager = false, sizes = '(min-width: 1280px) 357px, (min-width: 768px) 50vw, 100vw')
+  picture
+    source(
+      type='image/avif',
+      srcset=`./assets/${image}-400.avif 400w, ./assets/${image}-800.avif 800w`,
+      sizes=sizes
+    )
+    source(
+      type='image/webp',
+      srcset=`./assets/${image}-400.webp 400w, ./assets/${image}-800.webp 800w`,
+      sizes=sizes
+    )
+    if eager
+      img(
+        src=`./assets/${image}-800.jpg`,
+        alt=alt,
+        width=width,
+        height=height,
+        decoding='async',
+        fetchpriority='high'
+      )
+    else
+      img(
+        src=`./assets/${image}-800.jpg`,
+        alt=alt,
+        width=width,
+        height=height,
+        loading='lazy',
+        decoding='async'
+      )

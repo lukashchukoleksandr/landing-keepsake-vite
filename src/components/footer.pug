@@ -1,5 +1,29 @@
-footer.footer
-    .footer-outer
-        .footer-inner
-            include logo
-            h4 Приєднуйся і живи зі мною у світі солодощів!
+footer#footer.footer
+  .container.footer__main
+    .footer__links
+      each group, i in footerGroups
+        .footer__group
+          h2.footer__heading= group.heading
+          each link in group.links
+            a.footer__link(href=link.href)= link.label
+    form.newsletter(action='#footer', method='get')
+      label.newsletter__title(for='email') Newsletter
+      .newsletter__row
+        input#email.newsletter__email(
+          type='email',
+          name='email',
+          placeholder='Email address',
+          required,
+          aria-describedby='email-help'
+        )
+        button.btn.btn--primary(type='submit') Subscribe
+      label.newsletter__consent
+        input(type='checkbox', required, name='consent', value='yes')
+        |
+        | I agree to receive occasional studio news.
+      p#email-help.newsletter__hint Enter a valid email and accept the agreement.
+  .container.footer__bottom
+    p © 2026 Keepsake Studio
+    .footer__socials
+      each social, i in socials
+        a(href=social.href, target='_blank', rel='noopener noreferrer')= social.label

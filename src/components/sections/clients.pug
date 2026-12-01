@@ -1,0 +1,18 @@
+section#clients.section.clients(aria-labelledby='clients-heading')
+  .container
+    h2#clients-heading.section-title Clients & kind words
+    .clients__logos(aria-label='Clients')
+      each name in clientNames
+        span.clients__logo= name
+    blockquote.testimonial
+      span.testimonial__quote(aria-hidden='true') “
+      p.testimonial__text Keepsake understood the heart of our brand and transformed it into a visual language that feels both timeless and fresh.
+      footer.testimonial__author
+        +picture('avatar-01', 'Abstract avatar of Anna Moore', 800, 632)
+        span
+          b Anna Moore
+          small Creative Director, North & Co.
+      .testimonial__dots(aria-hidden='true')
+        span
+        span.is-active
+        span
